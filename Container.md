@@ -17,7 +17,7 @@ Let's give an example why of this choice. Let's assume that you have a social-ne
 We can then create another container. For example:
 
 - `PublicationPoint = "Proton"`
-- `Campaign = "news-feed"
+- `Campaign = "news-feed"`
 - `Models = ["collaborative-filtering"]`
 
 And so on. In this way we are able to keep track of the usage in a simple way. **Note** that the `Models` values are the `name` of the `Model`s that are created in a separate manner. With this clear separation between `container` and `model` we can re-utilize the `models` in many `containers`.
