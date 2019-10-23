@@ -7,7 +7,7 @@ Each model has some `metadata` that is added at creation time. The metadata look
 - `Version`. Initially it starts with version `0.1.0` and it increases by following the `semver` system. Check [Versioning](#versioning) for more information 
 - `Stage`. Value that determines if the data is published or not. Check [Staging](#staging) for more information
 - `Name`. Name of the model
-- `SignalOrder`. Each key in the data is called `signal`. To enforce the validation on the definition of each key, this list contains the  amount of parameters that compose the key. Check [Signal Ordering](#signal ordering) for more information
+- `SignalOrder`. Each key in the data is called `signal`. To enforce the validation on the definition of each key, this list contains the  amount of parameters that compose the key. Check [Signal Ordering](#signal-ordering) for more information
 - `Concatenator`. If the key is composed by multiple variables, the concatenator character helps validating the key. Check [Concatenator](#concatenator) for more information
 
 In Aerospike the `model` entity is created as follow:
