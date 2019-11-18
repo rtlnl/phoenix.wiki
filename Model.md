@@ -4,29 +4,17 @@ The model is the entity that keeps the data that we want to serve to the clients
 
 Each model has some `metadata` that is added at creation time. The metadata looks like the following:
 
-- `Version`. Initially it starts with version `0.1.0` and it increases by following the `semver` system. Check [Versioning](#versioning) for more information 
-- `Stage`. Value that determines if the data is published or not. Check [Staging](#staging) for more information
 - `Name`. Name of the model
 - `SignalOrder`. Each key in the data is called `signal`. To enforce the validation on the definition of each key, this list contains the  amount of parameters that compose the key. Check [Signal Ordering](#signal-ordering) for more information
 - `Concatenator`. If the key is composed by multiple variables, the concatenator character helps validating the key. Check [Concatenator](#concatenator) for more information
 
-In Aerospike the `model` entity is created as follow:
+In Redis the `model` entity is created as follow:
 
-- `SetName = Name`. The name of the model must be unique and it will compose the setname
+- `Hash = Name`. The name of the model must be unique and it will compose the Hash in Redis
 - `Key = signalID`. The key is the signalID of the dataset you are uploading to Phoenix
-- `Bin = [ {} ]`. The Bins is a list of objects then it will be returned to the client.
+- `Field = [ {} ]`. The Field is a list of objects then it will be returned to the client. This is serialized as JSON string for simplicity
 
 With this system we guarantee that there won't be clashes in the dataset. **Note** that the APIs keeps track of the `models' name` that are created to avoid duplication. As mentioned before, the name of the model must be unique. The APIs will throw a validation error in case of duplication.
-
-## Versioning
-
-The version of the model follows the `semver` approach. If you never have heard of it, check this [link](https://semver.org/) first. Every time there is an update on the model metadata, the version of the model increase. For example, if the data is published, meaning that the `Stage` value is `PUBLISHED` the version of the model increase in the `Major` part. If the model is emptied and all the data is gone, the model version goes back to the initial value.
-
-## Staging
-
-Each model has two type of `stage` value: `STAGED` and `PUBLISHED`. In the first case, the data is not accessible from the `Public APIs`. The reason behind this choice is to avoid having inconsistent information and a more strict way of controlling what type of data is uploaded. 
-
-Every operation on the model must be done when the `stage` value is `STAGED`. After the model is ready and the data has been uploaded, you can `PUBLISH` the model and make it available to the `Public APIs`. Once the data is in `PUBLISHED` mode, you cannot upload/delete/update the dataset nor the `metadata` of the model. You must switch back to `STAGED` if you want to do any maintenance.
 
 ## Signal Ordering
 
