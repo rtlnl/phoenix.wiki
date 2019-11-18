@@ -68,34 +68,6 @@ POST /management/containers
 
 **Note**: before you can create a container, you need to create the model(s).
 
-### Publish
-
-If you want to access your data from the `public` service, you need to make sure that your model is `published`. To do so, you can send a **POST** request in the following manner
-
-```json
-POST /management/models/publish
-{
-  "name":"modelName",
-  "signalOrder":["signal1","signal2"],
-  "concatenator": "-"
-}
-```
-
-**Note** that we will change this endpoint in the future. Now your data can be accessible from the `public` service.
-
-### Staging
-
-If you need to modify the data after your model has been `published`, you need to first `stage` it. To do so, run the following request
-
-```json
-POST /management/models/staging
-{
-  "name":"modelName",
-  "signalOrder":["signal1","signal2"],
-  "concatenator": "-"
-}
-```
-
 ## Recommend
 
 Now that you have a model, data in the model and a container, you can query the `public` endpoint. To access your data you can run the following request
