@@ -1,6 +1,6 @@
 Phoenix is a system to serve the recommendations data. The objective of Phoenix is to keep things simple and fetch the information as fast as possible.
 
-It uses Aerospike as main database. In our experience, recommendation data can be seen as `Key/Value` format, hence the usage of a fast Key/Value storage seemed a natural choice. 
+It uses Redis as main database. In our experience, recommendation data can be seen as `Key/Value` format, hence the usage of a fast Key/Value storage seemed a natural choice. 
 
 The Project is divided in two main parts:
 
@@ -13,7 +13,7 @@ The `Internal APIs` is the service responsible for creating the `container` and 
 
 ## How to start
 
-Assuming that you have `go`, `docker` and `docker-compose` installed in your machine, run `docker-compose up -d` to spin up aerospike and localstack (for local S3).
+Assuming that you have `go`, `docker` and `docker-compose` installed in your machine, run `docker-compose up -d` to spin up Redis and localstack (for local S3).
 
 After having the services up and running, assuming that you have your Go environment in your `PATH`, you should be able to start directly with `go run main.go --help`. This command should print the `help` message.
 
@@ -35,8 +35,4 @@ $: go clean -testcache && go test -race ./...
 
 The first part is to avoid that Go will cache the result of the tests. This could lead to some evaluation errors
 if you change some tests. Better without cache.
-
-## Aerospike
-
-For testing we use two different namespaces specified in the `./conf/aerospike.conf` file. We use a custom settings-file to create a secondary namespace a logically divide testing from development.
 
