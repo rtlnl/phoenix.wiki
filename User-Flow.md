@@ -24,7 +24,7 @@ You can upload the data in streaming and to do so you can do the following reque
 POST /streaming
 {
 	"modelName": "modelName",
-	"signal": "11",
+	"signalId": "11",
 	"recommendations": [{"item":"1","score":"0.8","type":"article"}]
 }
 ```
