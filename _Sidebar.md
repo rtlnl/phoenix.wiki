@@ -3,4 +3,4 @@
   * [Container](./Container)
   * [Model](./Model)
 * [User Flow](./User-Flow)
-* [Scalability](/.Scalability)
+* [Scalability](./Scalability)
