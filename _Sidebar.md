@@ -3,5 +3,4 @@
   * [Container](./Container)
   * [Model](./Model)
 * [User Flow](./User-Flow)
-* [Redis](./Redis)
 * [Scalability](/.Scalability)
