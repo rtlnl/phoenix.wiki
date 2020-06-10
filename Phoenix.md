@@ -2,12 +2,13 @@ Phoenix is a system to serve the recommendations data. The objective of Phoenix 
 
 It uses Redis as main database. In our experience, recommendation data can be seen as `Key/Value` format, hence the usage of a fast Key/Value storage seemed a natural choice. 
 
-The Project is divided in two main parts:
+The Project is divided in three main parts:
 
 - Public APIs
 - Internal APIs
+- Worker
 
-The `Public APIs` is the service responsible for delivering the recommendations. It doesn't apply any logic or any sort of data modification. The Public service is extensible via GRPC as long as the `proto` definition is met.
+The `Public APIs` is the service responsible for delivering the recommendations. It doesn't apply any logic or any sort of data modification. 
 
 The `Internal APIs` is the service responsible for creating the `container` and `models`. Those two concepts are explained in details later. `Models` will contain the actual data (the recommendations) while `Containers` will be used to associate models for knowing where the model is actually used in a product. Plus, it will help in `blending` multiple models together for better results.
 
