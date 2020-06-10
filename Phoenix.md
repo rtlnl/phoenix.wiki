@@ -12,6 +12,8 @@ The `Public APIs` is the service responsible for delivering the recommendations.
 
 The `Internal APIs` is the service responsible for creating the `container` and `models`. Those two concepts are explained in details later. `Models` will contain the actual data (the recommendations) while `Containers` will be used to associate models for knowing where the model is actually used in a product. Plus, it will help in `blending` multiple models together for better results.
 
+The `Worker` is responsible to accept `batch` requests from the API and queue them. The idea is that the system will perform 1 batch upload to Redis at the time. In our tests we noticed that we were overloading the database when performing the upload. In this way we guarantee only 1 upload at the time.
+
 ## How to start
 
 Assuming that you have `go`, `docker` and `docker-compose` installed in your machine, run `docker-compose up -d` to spin up Redis and localstack (for local S3).
