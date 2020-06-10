@@ -39,3 +39,10 @@ $: go clean -testcache && go test -race ./...
 The first part is to avoid that Go will cache the result of the tests. This could lead to some evaluation errors
 if you change some tests. Better without cache.
 
+## Architecture
+
+The picture below shows the architecture of the project
+
+![architecture](https://i.ibb.co/vdyZbTw/phoenix.png)
+
+One thing worth mentioning is that the `Public` service has a caching mechanism to avoid overloading Redis. We decided to use [allegro big cache](https://github.com/allegro/bigcache) but we made a convenient [interface](https://github.com/rtlnl/phoenix/blob/master/pkg/cache/cache.go) in case you want to extend it with another type.
