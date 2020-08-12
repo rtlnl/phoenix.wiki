@@ -16,6 +16,17 @@ POST /management/models
 
 After that, you can upload some data. To do so, you can either use the **Streaming** or **Batch** endpoint.
 
+If you want to see which models already exist, you need to make a **GET** request to the `internal` service in the following way:
+
+```json
+GET /management/models/all
+```
+
+If you want to retrieve metadata, like the signalorder or the concatenator, about an existing model, you need to make a **GET** request to the `internal` service in the following way:
+```json
+GET /management/models/?name=modelname
+```
+
 ### Data upload in Streaming
 
 You can upload the data in streaming and to do so you can do the following request to the `internal` service.
@@ -68,6 +79,21 @@ POST /management/containers
 
 **Note**: before you can create a container, you need to create the model(s).
 
+If you want to see which containers already exist, you need to make a **GET** request to the `internal` service in the following way:
+
+```json
+GET /management/containers/all
+```
+
+## Preview
+
+If you want to get a preview of the data in a specific model, you need to make a **GET** request to the `internal` service in the following way:
+
+```json
+GET /management/models/preview?name=modelname
+```
+
+
 ## Recommend
 
 Now that you have a model, data in the model and a container, you can query the `public` endpoint. To access your data you can run the following request
@@ -89,3 +115,4 @@ and this will return something like the following
     ]
 }
 ```
+
